@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday, MOTIIIII! 🎂</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Great+Vibes&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- PASSWORD LOCK SCREEN -->
+  <div id="lock-screen" class="overlay active">
+    <div class="lock-card glass">
+      <h2>This surprise is only for you bitchhhh👀</h2>
+      <p>Enter the password to unlock the birthday surprise.</p>
+      <input id="password-input" type="password" placeholder="Password" aria-label="Password">
+      <div class="lock-actions">
+        <button id="unlock-btn" class="btn primary">Unlock My Birthday Surprise 💝</button>
+        <button id="skip-lock" class="btn ghost"></button>
+      </div>
+      <p id="lock-feedback" class="muted"></p>
+      <small class="muted"></small>
+    </div>
+  </div>
+
+  <!-- BACKGROUND LAYERS (particles, balloons, hearts) -->
+  <div id="bg">
+    <canvas id="fireworks-canvas"></canvas>
+    <div id="floating-elements" aria-hidden="true"></div>
+    <div id="soft-particles"></div>
+  </div>
+
+  <!-- MAIN SITE -->
+  <header class="topbar glass">
+    <div class="brand" id="logo">Jaya ❤️</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#cake">Make a Wish</a>
+      <a href="#memories">Memories</a>
+      <a href="#videos">Videos</a>
+      <a href="#messages">Messages</a>
+      <a href="#wishes">A Wish</a>
+      <a href="#letter">Letter</a>
+
+    </nav>
+    <div class="music-control glass" id="music-control">
+      <button id="music-toggle" class="btn small">Play Jaya's Birthday Song 🎵</button>
+      <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.6" title="Volume">
+    </div>
+  </header>
+
+  <main>
+    <!-- HOMEPAGE -->
+    <section id="home" class="hero full">
+      <div class="hero-content glass-lg">
+        <div class="intro-small">A little surprise for💗</div>
+        <h1 id="hero-title" class="cinematic">Happiest 21st Birthdday birooo! 🎂🎉</h1>
+        <p class="muted">.</p>
+
+        <div class="countdown-card glass" aria-live="polite">
+          <h3>Countdown 🎂</h3>
+          <div id="countdown" class="countdown">
+            <div class="time-part"><span id="cd-days">--</span><small>DAYS</small></div>
+            <div class="time-part"><span id="cd-hours">--</span><small>HOURS</small></div>
+            <div class="time-part"><span id="cd-mins">--</span><small>MINUTES</small></div>
+            <div class="time-part"><span id="cd-secs">--</span><small>SECONDS</small></div>
+          </div>
+          <div id="birthday-message" class="birthday-message muted"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAKE A WISH / CAKE -->
+    <section id="cake" class="section center">
+      <div class="container">
+        <h2>Make a Wish FASTTT 🎂</h2>
+        <p class="muted">✨</p>
+        <div class="cake-area glass-lg">
+          <div class="wish-header">
+            <div class="wish-sub">Your candles will blow out in...</div>
+            <div id="cake-timer" class="big-timer">3</div>
+          </div>
+
+          <div id="cake-visual" class="cake-visual" aria-hidden="false">
+            <div class="cake">
+              <div class="cake-layer cake-top">
+                <div class="sprinkles"></div>
+              </div>
+              <div class="cake-layer cake-middle">
+                <div class="frosting"></div>
+              </div>
+              <div class="cake-layer cake-bottom">
+                <div class="decoration"></div>
+              </div>
+
+              <div class="candles" id="candles">
+                <div class="candle"><div class="flame"></div><div class="wick"></div></div>
+                <div class="candle"><div class="flame"></div><div class="wick"></div></div>
+                <div class="candle"><div class="flame"></div><div class="wick"></div></div>
+                <div class="candle"><div class="flame"></div><div class="wick"></div></div>
+                <div class="candle"><div class="flame"></div><div class="wick"></div></div>
+              </div>
+
+              <div id="cake-sparkles" class="sparkles" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div id="wish-made" class="wish-made hidden">
+            <h3>Wish made! ✨❤️</h3>
+            <p>May every wish you make today come true.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMORIES GALLERY -->
+    <section id="memories" class="section">
+      <div class="container">
+        <h2>Birthday Girlllllll📸</h2>
+        <p class="muted">Click any photo to open and browse.</p>
+        <div id="gallery" class="masonry">
+          <!-- images populated by script -->
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="overlay hidden">
+      <div class="lightbox-inner">
+        <button id="lb-close" class="btn close">✕</button>
+        <button id="lb-prev" class="btn nav">◀</button>
+        <div id="lb-media" class="lb-media"></div>
+        <button id="lb-next" class="btn nav">▶</button>
+      </div>
+    </div>
+
+    <!-- VIDEOS -->
+    <section id="videos" class="section">
+      <div class="container">
+        <h2> Your birthday videos🎥</h2>
+         <h2> Click on your videos to watch</h2>
+        <div id="video-list" class="video-grid">
+          <!-- populated by script -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECRET MESSAGES -->
+    <section id="messages" class="section">
+      <div class="container">Click a card to open it.
+        <h2>Little Messages For YOU 💌</h2>
+        <div id="cards" class="cards-grid">
+          <!-- 10+ cards populated by script -->
+        </div>
+        <div class="muted small"></div>
+      </div>
+    </section>
+
+    <!-- WISH GENERATOR -->
+    <section id="wishes" class="section center">
+      <div class="container">
+        <h2>Some Wishes from me ✨</h2>
+        <div class="wish-generator glass">
+          <div id="wish-text" class="wish-text"></div>
+          <button id="wish-btn" class="btn primary">Give Me A Wish</button>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- LETTER -->
+    <section id="letter" class="section center">
+      <div class="container">
+        <h2>A Letter </h2>
+        <div class="letter glass handwritten" id="letter-box">
+          <pre id="letter-text" class="typewriter"></pre>
+          <div class="letter-actions">
+            <button id="replay-letter" class="btn">Replay</button>
+            <button id="edit-letter" class="btn ghost"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  
+
+  </main>
+
+  <!-- Audio -->
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
